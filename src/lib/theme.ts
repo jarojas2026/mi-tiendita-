@@ -10,7 +10,7 @@ export const temaActual = (): 'claro' | 'oscuro' => {
 export const aplicarTema = () => {
   const dark = temaActual() === 'oscuro'
   document.documentElement.classList.toggle('dark', dark)
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#11140f' : '#1c562d')
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#1a1f18' : '#ffffff')
 }
 export const alternarTema = () => {
   localStorage.setItem(K, temaActual() === 'oscuro' ? 'claro' : 'oscuro'); aplicarTema(); subs.forEach((f) => f())

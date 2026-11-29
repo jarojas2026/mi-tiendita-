@@ -48,10 +48,10 @@ export function Icon({ name, size = 20, className = '', filled, ...rest }: { nam
 }
 
 /** Logo "La Tiendita de Jade": techito de pulpería + hoja de la finca. */
-export function Logo({ compact, className = '' }: { compact?: boolean; className?: string }) {
+export function Logo({ compact, oscuro, className = '' }: { compact?: boolean; oscuro?: boolean; className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0 drop-shadow-sm">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0 drop-shadow-sm">
         <rect width="48" height="48" rx="13" fill="#1c562d" />
         <path d="M8 21 24 9l16 12" fill="none" stroke="#f9a62b" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M12 20v16a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V20" fill="#faf4ec" />
@@ -60,8 +60,8 @@ export function Logo({ compact, className = '' }: { compact?: boolean; className
       </svg>
       {!compact && (
         <span className="leading-none">
-          <span className="block font-display text-[19px] font-bold tracking-tight">La Tiendita de Jade</span>
-          <span className="block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-accent-300">Pérez Zeledón</span>
+          <span className={`block font-display text-[18px] font-bold tracking-tight ${oscuro ? 'text-white' : 'text-brand-800 dark:text-white'}`}>La Tiendita de Jade</span>
+          <span className={`mt-0.5 block text-[10px] font-bold uppercase tracking-[0.18em] ${oscuro ? 'text-accent-300' : 'text-accent-600 dark:text-accent-300'}`}>Pérez Zeledón</span>
         </span>
       )}
     </span>

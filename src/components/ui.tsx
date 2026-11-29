@@ -15,34 +15,35 @@ export function Header() {
   const tema = useTema()
   const loc = useLocation()
   return (
-    <header id="app-header" className="sticky top-0 z-30 bg-brand-800 text-white shadow-lg shadow-brand-900/20">
+    <header id="app-header" className="sticky top-0 z-30 border-b border-line/80 bg-surface/90 text-ink backdrop-blur-md supports-[backdrop-filter]:bg-surface/80">
       {api?.modo === 'demo' && (
         <div data-testid="demo-banner" className="pointer-events-none bg-accent-300 px-3 py-0.5 text-center text-[11px] font-semibold text-earth-900">MODO DEMO · los datos se guardan solo en este navegador</div>
       )}
-      <div className="mx-auto max-w-6xl px-3 pt-2.5 pb-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
+      <div className="mx-auto max-w-6xl px-3 py-2 sm:px-4 sm:py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
           <Link to="/" aria-label={`${config.storeName}, inicio`} className="order-1 rounded-xl"><Logo /></Link>
           <div className="order-3 w-full md:order-2 md:w-auto md:flex-1 md:px-6"><SearchBox /></div>
-          <div className="order-2 flex items-center gap-0.5 md:order-3">
-            {user?.isAdmin && <Link to="/admin" className="mr-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold hover:bg-white/25">Admin</Link>}
-            <button onClick={alternarTema} className="rounded-full p-2 hover:bg-white/10" aria-label={tema === 'oscuro' ? 'Activar modo claro' : 'Activar modo oscuro'}>
+          <div className="order-2 flex items-center gap-0.5 text-brand-800 md:order-3 dark:text-brand-100">
+            {user?.isAdmin && <Link to="/admin" className="mr-1 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 hover:bg-brand-100 dark:bg-brand-900 dark:text-brand-100">Admin</Link>}
+            <button onClick={alternarTema} className="rounded-full p-2 hover:bg-surface-2" aria-label={tema === 'oscuro' ? 'Activar modo claro' : 'Activar modo oscuro'}>
               <Icon name={tema === 'oscuro' ? 'sun' : 'moon'} />
             </button>
-            <Link to="/favoritos" className="hidden rounded-full p-2 hover:bg-white/10 sm:block" aria-label="Favoritos"><Icon name="heart" /></Link>
-            <Link to={user ? '/cuenta' : '/entrar'} className="flex items-center gap-1 rounded-full p-2 text-sm hover:bg-white/10" aria-label="Mi cuenta">
+            <Link to="/favoritos" className="hidden rounded-full p-2 hover:bg-surface-2 sm:block" aria-label="Favoritos"><Icon name="heart" /></Link>
+            <Link to={user ? '/cuenta' : '/entrar'} className="flex items-center gap-1 rounded-full p-2 text-sm font-semibold hover:bg-surface-2" aria-label="Mi cuenta">
               <Icon name="user" /><span className="hidden sm:inline">{user ? user.nombre.split(' ')[0] : 'Entrar'}</span>
             </Link>
-            <Link to="/carrito" className="relative rounded-full p-2 hover:bg-white/10" aria-label={`Carrito, ${cartCount} artículos`}>
-              <Icon name="cart" size={22} />
+            <Link to="/carrito" className="relative ml-0.5 rounded-full bg-brand-600 p-2 text-white shadow-sm transition hover:bg-brand-700" aria-label={`Carrito, ${cartCount} artículos`}>
+              <Icon name="cart" size={20} />
               {cartCount > 0 && (
-                <span key={cartCount} data-testid="cart-count" className="absolute -top-0.5 -right-0.5 min-w-5 animate-pop rounded-full bg-accent-400 px-1 text-center text-xs font-extrabold leading-5 text-earth-900">{cartCount}</span>
+                <span key={cartCount} data-testid="cart-count" className="absolute -top-1 -right-1 min-w-5 animate-pop rounded-full bg-accent-400 px-1 text-center text-xs font-extrabold leading-5 text-earth-900 ring-2 ring-surface">{cartCount}</span>
               )}
             </Link>
           </div>
         </div>
-        <nav aria-label="Secciones" data-testid="menu-secciones" className="no-scrollbar -mx-1 mt-2 flex gap-1 overflow-x-auto text-sm font-semibold">
+        {/* En móvil la barra inferior ya da la navegación: aquí solo en pantallas medianas en adelante */}
+        <nav aria-label="Secciones" data-testid="menu-secciones" className="no-scrollbar -mx-1 mt-2 hidden gap-1 overflow-x-auto text-sm font-semibold sm:flex">
           {[['/', 'Inicio'], ['/catalogo', 'Catálogo'], ['/catalogo?cat=finca', 'Finca'], ['/favoritos', 'Favoritos'], ['/carrito', 'Carrito']].map(([to, l]) => (
-            <Link key={to} to={to} aria-current={loc.pathname + loc.search === to ? 'page' : undefined} className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 hover:bg-white/15 ${loc.pathname + loc.search === to ? 'bg-white/20' : 'text-white/85'}`}>{l}</Link>
+            <Link key={to} to={to} aria-current={loc.pathname + loc.search === to ? 'page' : undefined} className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 transition hover:bg-surface-2 ${loc.pathname + loc.search === to ? 'bg-brand-50 text-brand-800 dark:bg-brand-900 dark:text-brand-100' : 'text-muted'}`}>{l}</Link>
           ))}
         </nav>
       </div>
@@ -84,8 +85,8 @@ export function SearchBox() {
   return (
     <div ref={box} className="relative">
       <form role="search" onSubmit={(e) => { e.preventDefault(); if (act >= 0 && opciones[act]) { opciones[act].go(); setOpen(false) } else ir(q) }}>
-        <div className="flex items-center overflow-hidden rounded-2xl bg-white ring-2 ring-transparent transition focus-within:ring-accent-400 dark:bg-surface-2">
-          <Icon name="search" className="ml-3 shrink-0 text-earth-400" />
+        <div className="flex items-center overflow-hidden rounded-full bg-surface-2 ring-1 ring-line transition focus-within:bg-surface focus-within:ring-2 focus-within:ring-brand-400">
+          <Icon name="search" className="ml-3.5 shrink-0 text-muted" />
           <input
             ref={inputRef}
             value={q}
@@ -98,7 +99,7 @@ export function SearchBox() {
               else if (e.key === 'Escape') setOpen(false)
             }}
             placeholder="Buscá huevos, medias, regalos…"
-            className="w-full bg-transparent px-2.5 py-2.5 text-[15px] text-ink outline-none placeholder:text-earth-400"
+            className="w-full bg-transparent px-2.5 py-2.5 text-[15px] text-ink outline-none placeholder:text-muted"
             aria-label="Buscar productos"
             role="combobox"
             aria-expanded={open}
@@ -107,8 +108,8 @@ export function SearchBox() {
             autoComplete="off"
             enterKeyHint="search"
           />
-          {q && <button type="button" onClick={() => { setQ(''); setAct(-1); setOpen(true); inputRef.current?.focus() }} className="p-2 text-earth-400" aria-label="Borrar búsqueda"><Icon name="x" size={18} /></button>}
-          <button className="m-1 rounded-xl bg-accent-400 px-3.5 py-1.5 text-sm font-extrabold text-earth-900 hover:bg-accent-300" aria-label="Buscar">Buscar</button>
+          {q && <button type="button" onClick={() => { setQ(''); setAct(-1); setOpen(true); inputRef.current?.focus() }} className="p-2 text-muted" aria-label="Borrar búsqueda"><Icon name="x" size={18} /></button>}
+          <button className="m-1 flex items-center gap-1 rounded-full bg-brand-600 px-3 py-1.5 text-sm font-bold text-white transition hover:bg-brand-700 sm:px-4" aria-label="Buscar"><Icon name="search" size={16} className="sm:hidden" /><span className="hidden sm:inline">Buscar</span></button>
         </div>
       </form>
       {open && (q.trim().length >= 2 || recientes.length > 0 || q === '') && (
@@ -166,12 +167,12 @@ export function BottomNav() {
 
 function BottomNavBar({ cartCount, user }: { cartCount: number; user: boolean }) {
   const cls = ({ isActive }: { isActive: boolean }) =>
-    `relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-semibold transition ${isActive ? 'text-brand-600 dark:text-brand-300' : 'text-muted'}`
+    `relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-semibold transition ${isActive ? "text-brand-700 before:absolute before:top-0 before:h-[3px] before:w-8 before:rounded-b-full before:bg-brand-600 dark:text-brand-300 dark:before:bg-brand-300" : 'text-muted'}`
   return (
     <>
     {/* Espacio para que la barra fija no tape el pie; mismo color del pie para no dejar una franja vacía */}
     <div className="h-[calc(4rem+env(safe-area-inset-bottom))] bg-earth-900 sm:hidden dark:bg-black/40" aria-hidden="true" />
-    <nav aria-label="Navegación principal" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
+    <nav aria-label="Navegación principal" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_-12px_rgb(46_31_19/0.25)] backdrop-blur-md sm:hidden">
       <NavLink to="/" end className={cls}><Icon name="home" />Inicio</NavLink>
       <NavLink to="/catalogo" className={cls}><Icon name="grid" />Catálogo</NavLink>
       <NavLink to="/favoritos" className={cls}><Icon name="heart" />Favoritos</NavLink>
@@ -189,7 +190,7 @@ export function Footer() {
     <footer className="mt-14 bg-earth-900 text-earth-100 dark:bg-black/40">
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-3">
         <div>
-          <Logo />
+          <Logo oscuro />
           <p className="mt-3 text-sm text-earth-200">Pulpería y bazar digital de la familia, con huevos y lácteos de nuestra finca. Orgullosamente de Pérez Zeledón 🌄</p>
           <a href={config.facebook} target="_blank" rel="noreferrer" aria-label={`${config.storeName} en Facebook`} className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold hover:bg-white/20"><Icon name="facebook" size={18} /> Seguinos en Facebook</a>
         </div>
@@ -233,11 +234,11 @@ export function Insignias({ p }: { p: Product }) {
 
 export function Precio({ p, big }: { p: Product; big?: boolean }) {
   return (
-    <div className={big ? 'text-3xl' : 'text-[17px]'}>
-      <span className="whitespace-nowrap"><span className={`font-extrabold tracking-tight ${p.precio == null ? 'text-sm text-muted' : 'text-ink'}`}>{colones(p.precio)}</span>
+    <div className={big ? 'text-3xl' : 'text-[18px] leading-none'}>
+      <span className="whitespace-nowrap"><span className={`font-extrabold tracking-tight ${p.precio == null ? 'text-sm text-muted' : 'text-brand-800 dark:text-brand-200'}`}>{colones(p.precio)}</span>
       {p.precio != null && p.venta === 'kg' && <span className="text-xs font-semibold text-muted">{'\u00a0'}/{'\u00a0'}kg</span>}</span>
       {p.precioAntes && p.precio != null && p.precioAntes > p.precio && (
-        <span className="ml-1.5 text-xs text-muted line-through">{colones(p.precioAntes)}</span>
+        <span className="ml-1.5 text-xs font-medium text-muted line-through">{colones(p.precioAntes)}</span>
       )}
       {p.precioPorConfirmar && <div className="text-[11px] font-medium text-accent-700">precio por confirmar</div>}
     </div>
@@ -273,25 +274,25 @@ export function ProductCard({ p }: { p: Product }) {
   const { addToCart } = useStore()
   const [ok, setOk] = useState(false)
   return (
-    <article className="group relative flex animate-fade-up flex-col overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-line transition duration-300 hover:-translate-y-0.5 hover:shadow-lift hover:ring-brand-200 focus-within:ring-brand-400 dark:hover:ring-brand-700" data-testid="product-card">
+    <article className="group relative flex animate-fade-up flex-col overflow-hidden rounded-3xl bg-surface shadow-card ring-1 ring-line/70 transition duration-300 hover:-translate-y-1 hover:shadow-lift focus-within:ring-brand-400 dark:ring-line" data-testid="product-card">
       <div className="relative">
         <Link to={`/p/${p.id}`} className="block" tabIndex={-1} aria-hidden="true"><ProductImage p={p} thumb className="transition duration-500 group-hover:scale-[1.03]" /></Link>
         <Insignias p={p} />
         <FavButton id={p.id} className="absolute top-2 right-2" />
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-2.5">
-        <Link to={`/p/${p.id}`} className="line-clamp-2 min-h-[2.5em] rounded text-[13.5px] leading-tight font-medium text-ink hover:text-brand-600 dark:hover:text-brand-300">{p.nombre}</Link>
+      <div className="flex flex-1 flex-col gap-1 p-3">
+        <Link to={`/p/${p.id}`} className="line-clamp-2 min-h-[2.6em] rounded text-[14px] leading-snug font-semibold text-ink hover:text-brand-600 dark:hover:text-brand-300">{p.nombre}</Link>
         {p.finca && p.unidad && <span className="text-[11px] text-muted">{p.unidad}{p.paso && p.paso < 1 ? ' · desde ½ kg' : ''}</span>}
         {p.disponibilidad === 'Bajo pedido' && <span className="text-[11px] font-semibold text-accent-700 dark:text-accent-300">Bajo pedido</span>}
-        <div className="mt-auto flex items-end justify-between gap-1">
+        <div className="mt-auto flex items-center justify-between gap-1 pt-1.5">
           <Precio p={p} />
           <button
             disabled={p.disponibilidad === 'Agotado'}
             onClick={() => { addToCart(p.id, 1); setOk(true); setTimeout(() => setOk(false), 1200) }}
-            className={`flex h-9 min-w-9 items-center justify-center rounded-full px-2.5 text-xs font-extrabold transition active:scale-95 disabled:opacity-40 ${ok ? 'bg-brand-600 text-white' : 'bg-accent-400 text-earth-900 hover:bg-accent-300'}`}
+            className={`flex h-10 min-w-10 items-center justify-center gap-0.5 rounded-full px-2.5 text-xs font-extrabold shadow-sm transition active:scale-95 disabled:opacity-40 ${ok ? 'bg-brand-600 text-white' : 'bg-accent-400 text-earth-900 hover:bg-accent-300'}`}
             aria-label={`Agregar ${p.nombre}`}
           >
-            {ok ? '✓' : <><Icon name="plus" size={16} /><span className="hidden min-[380px]:inline">Agregar</span></>}
+            {ok ? '✓' : <><Icon name="plus" size={16} /><span className="hidden min-[400px]:inline">Agregar</span></>}
           </button>
         </div>
       </div>
@@ -301,7 +302,7 @@ export function ProductCard({ p }: { p: Product }) {
 
 export function SkeletonCard() {
   return (
-    <div className="overflow-hidden rounded-2xl bg-surface ring-1 ring-line" aria-hidden="true">
+    <div className="overflow-hidden rounded-3xl bg-surface ring-1 ring-line" aria-hidden="true">
       <div className="skeleton aspect-square" />
       <div className="space-y-2 p-2.5"><div className="skeleton h-3 rounded" /><div className="skeleton h-3 w-2/3 rounded" /><div className="skeleton mt-3 h-5 w-1/2 rounded" /></div>
     </div>
@@ -312,23 +313,23 @@ export const SkeletonGrid = ({ n = 8 }: { n?: number }) => (
 )
 
 export function Grid({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">{children}</div>
+  return <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">{children}</div>
 }
 
 /** Fila horizontal deslizable (estilo app) */
 export function Rail({ children }: { children: ReactNode }) {
-  return <div className="no-scrollbar -mx-3 flex snap-x gap-2.5 overflow-x-auto px-3 pb-2 [&>*]:w-[42vw] [&>*]:max-w-[190px] [&>*]:shrink-0 [&>*]:snap-start">{children}</div>
+  return <div className="no-scrollbar -mx-3 flex snap-x gap-3 overflow-x-auto px-3 pb-3 [&>*]:w-[44vw] [&>*]:max-w-[190px] [&>*]:shrink-0 [&>*]:snap-start">{children}</div>
 }
 
 export function Section({ title, link, sub, children, id }: { title: string; link?: string; sub?: string; children: ReactNode; id?: string }) {
   return (
-    <section className="mt-8" id={id} aria-label={title}>
-      <div className="mb-3 flex items-end justify-between gap-2">
+    <section className="mt-10" id={id} aria-label={title}>
+      <div className="mb-4 flex items-end justify-between gap-2">
         <div>
-          <h2 className="text-[22px] font-bold leading-tight text-ink">{title}</h2>
+          <h2 className="text-[24px] font-bold leading-tight tracking-tight text-ink">{title}</h2>
           {sub && <p className="mt-0.5 text-sm text-muted">{sub}</p>}
         </div>
-        {link && <Link to={link} className="flex shrink-0 items-center text-sm font-bold text-brand-600 dark:text-brand-300">Ver todo <Icon name="chevron" size={16} /></Link>}
+        {link && <Link to={link} className="flex shrink-0 items-center rounded-full bg-brand-50 px-3 py-1.5 text-sm font-bold text-brand-700 transition hover:bg-brand-100 dark:bg-brand-900 dark:text-brand-200">Ver todo <Icon name="chevron" size={16} /></Link>}
       </div>
       {children}
     </section>
@@ -344,7 +345,7 @@ export function Empty({ titulo, texto, children, tipo = 'caja' }: { titulo: stri
     lupa: <path d="M92 60a28 28 0 1 0 0 56 28 28 0 0 0 0-56Zm20 48 24 24" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />,
   }
   return (
-    <div className="flex flex-col items-center rounded-3xl bg-surface px-6 py-10 text-center ring-1 ring-line" data-testid="empty-state">
+    <div className="flex flex-col items-center rounded-3xl bg-surface px-6 py-12 text-center shadow-card ring-1 ring-line/70 dark:ring-line" data-testid="empty-state">
       <svg viewBox="0 0 200 160" width="180" height="144" aria-hidden="true">
         <ellipse cx="100" cy="140" rx="70" ry="10" className="fill-earth-100 dark:fill-earth-900" />
         <circle cx="100" cy="88" r="58" className="fill-brand-50 dark:fill-brand-900/50" />
@@ -360,11 +361,11 @@ export function Empty({ titulo, texto, children, tipo = 'caja' }: { titulo: stri
 }
 
 export const Card = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <div className={`rounded-2xl bg-surface p-3.5 shadow-card ring-1 ring-line ${className}`}>{children}</div>
+  <div className={`rounded-3xl bg-surface p-4 shadow-card ring-1 ring-line/70 dark:ring-line ${className}`}>{children}</div>
 )
 
 export const Btn = ({ className = '', ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
-  <button {...props} className={`rounded-2xl bg-brand-600 px-4 py-3 font-extrabold text-white shadow-sm transition hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 ${className}`} />
+  <button {...props} className={`rounded-full bg-brand-600 px-5 py-3 font-extrabold text-white shadow-sm transition hover:bg-brand-700 hover:shadow-md active:scale-[0.98] disabled:opacity-50 ${className}`} />
 )
 
 export const Input = (props: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) => {
@@ -372,7 +373,7 @@ export const Input = (props: React.InputHTMLAttributes<HTMLInputElement> & { lab
   return (
     <label className="block text-sm">
       <span className="mb-1 block font-semibold text-ink">{label}</span>
-      <input {...rest} className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-ink outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-800" />
+      <input {...rest} className="w-full rounded-2xl border border-line bg-surface px-3.5 py-3 text-ink outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-800" />
     </label>
   )
 }
