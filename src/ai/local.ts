@@ -123,7 +123,7 @@ export function responderLocal(qRaw: string, ctx: Contexto): Respuesta {
 
   // ---- Bajo pedido ----
   if (tiene(t, 'bajo pedido', 'cuanto tarda', 'cuanto dura', 'cuando llega', 'demora')) {
-    return { intent: 'bajo-pedido', texto: `📦 Lo "bajo pedido" se trae del proveedor en ${config.plazoBajoPedido}, con ${config.adelantoPct}% de adelanto. Lo de la finca (huevos, queso, natilla, leche) está en tienda.` }
+    return { intent: 'bajo-pedido', texto: `📦 Lo "bajo pedido" se encarga y llega en ${config.plazoBajoPedido}, con ${config.adelantoPct}% de adelanto. Lo de la finca (huevos, queso, natilla, leche) está en tienda.` }
   }
 
   // ---- Contacto ----

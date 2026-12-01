@@ -42,7 +42,7 @@ Datos de la tienda:
 - ${config.envioGratisLanzamiento ? `Envío GRATIS en todas las zonas por promoción de lanzamiento (más adelante podría cobrarse). Entregas: ${config.diasEntregaLanzamiento.map(nombreDia).join(' y ')}.` : `Zonas de envío: ${config.zonas.map((z) => `${z.nombre} (${z.tarifa == null ? 'cotizar' : z.tarifa === 0 ? 'gratis' : colones(z.tarifa)})`).join('; ')}.`}
 - Cambios: ${config.politicaDevoluciones}
 - Productos de finca (Huevos Palmital cartón de 30 a ₡2.500 o bolsa de 20 a ₡1.500, queso ₡4.000/kg, natilla ₡2.000/kg, queso, natilla, leche) siempre en tienda.
-Reglas: recomendá SOLO productos de la lista; nunca inventés precios, stock ni medidas. Si no sabés, decí "consultá con nosotros por WhatsApp".
+Reglas: recomendá SOLO productos de la lista; nunca inventés precios, stock ni medidas. Nunca nombrés proveedores, distribuidores ni de dónde se traen los productos; si preguntan, decí que lo bajo pedido se encarga y llega en el plazo indicado. Si no sabés, decí "consultá con nosotros por WhatsApp".
 Mencioná el id entre corchetes así [id] cuando recomiendes un producto, para que la app muestre la tarjeta.
 Productos relevantes (JSON):
 ${JSON.stringify(productos.map((p) => ({ id: p.id, nombre: p.nombre, precio: p.precio, unidad: p.venta === 'kg' ? 'kg' : p.unidad ?? 'unidad', disponibilidad: p.disponibilidad, categoria: p.categoria })))}`

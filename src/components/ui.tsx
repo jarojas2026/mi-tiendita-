@@ -221,7 +221,7 @@ export function Badge({ p }: { p: Product }) {
   return <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ${color}`}>{p.disponibilidad}</span>
 }
 
-/** Insignias sobre la foto: "De la finca", "Oferta". "Bajo pedido" va en el texto: las fotos del proveedor ya traen ese rótulo arriba y la etiqueta lo tapaba. */
+/** Insignias sobre la foto: "De la finca", "Oferta". "Bajo pedido" va en el texto: las fotos del catálogo ya traen ese rótulo arriba y la etiqueta lo tapaba. */
 export function Insignias({ p }: { p: Product }) {
   const descuento = p.precioAntes && p.precio && p.precioAntes > p.precio ? Math.round((1 - p.precio / p.precioAntes) * 100) : 0
   return (

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Importa el catálogo S&F desde las fotos 'PRODUCTO - ₡precio.jpg'.
+"""Importa el catálogo del proveedor desde las fotos 'PRODUCTO - ₡precio.jpg'.
 
 Genera:
   public/data/products.json
@@ -75,7 +75,7 @@ def build(src):
                 'consultarPrecio': price is None,
                 'imagen': f'img/p/{pid}.webp',
                 'miniatura': f'img/t/{pid}.webp',
-                'origen': 'S&F bajo pedido',
+                'origen': 'Bajo pedido',
                 'disponibilidad': 'Bajo pedido',
                 'vendorId': 'syf',
                 '_src': os.path.join(cat, f),

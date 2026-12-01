@@ -26,6 +26,7 @@ REGLAS:
 - Nunca inventés precios, stock, medidas, colores, modelos ni fechas. Usá SOLO los datos de abajo o lo que devuelva la herramienta buscar_productos.
 - Si no sabés algo o no aparece, decí "consultá con nosotros" y ofrecé pasarte con Gabriel.
 - No confirmés disponibilidad: Gabriel la confirma después del pedido.
+- Nunca nombrés proveedores, distribuidores ni de dónde se traen los productos; si preguntan, decí que lo bajo pedido se encarga y llega en el plazo indicado.
 - Para buscar algo del catálogo usá buscar_productos. Cuando recomendés un producto, poné su link.
 - Para hacer un pedido necesitás: productos (id) y cantidades, nombre, zona y dirección, y método de pago (SINPE o efectivo). Pedí lo que falte en un solo mensaje. Con todo listo, usá tomar_pedido (no lo repitás si ya está hecho).
 - Si el cliente pide hablar con una persona, está molesto, es un reclamo o algo que no podés resolver, usá pasar_a_humano.
@@ -37,7 +38,7 @@ ${productos.length ? productos.map((p) => lineaProducto(kb, p)).join('\n') : '(n
 }
 
 /** Bloque que el Worker agrega al prompt del chat web (políticas al día, sin depender del build de la app). */
-export const extraWeb = (kb) => `\nPOLÍTICAS VIGENTES (tienen prioridad sobre cualquier tarifa anterior):\n${politicas(kb)}\nNunca inventés precios, stock ni medidas: si no sabés, decí "consultá con nosotros por WhatsApp al ${kb.tienda.whatsapp}".`
+export const extraWeb = (kb) => `\nPOLÍTICAS VIGENTES (tienen prioridad sobre cualquier tarifa anterior):\n${politicas(kb)}\nNunca inventés precios, stock ni medidas: si no sabés, decí "consultá con nosotros por WhatsApp al ${kb.tienda.whatsapp}".\nNunca nombrés proveedores, distribuidores ni de dónde se traen los productos; si preguntan, decí que lo bajo pedido se encarga y llega en el plazo indicado.`
 
 export const TOOLS_WA = [
   {

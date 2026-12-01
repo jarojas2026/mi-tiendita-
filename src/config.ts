@@ -21,7 +21,7 @@ export const config = {
   // Mientras numero sea '' la app muestra "número SINPE por confirmar".
   sinpe: { numero: '8795-9148' as string, numeroIntl: '87959148', nombre: 'José Gabriel Arias Rojas' },
 
-  // Margen global (%) que se suma al precio de la foto del catálogo S&F.
+  // Margen global (%) que se suma al precio de la foto del catálogo del proveedor.
   // 0 = mismo precio de la foto. Ej.: 15 suma un 15 % y redondea a ₡50.
   margenPct: 0,
   redondeo: 50,

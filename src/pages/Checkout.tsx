@@ -240,7 +240,7 @@ export default function Checkout() {
             </div>
           )}
           <label className={radio(pago === 'efectivo')}><input type="radio" name="pago" checked={pago === 'efectivo'} onChange={() => setPago('efectivo')} /> <span className="flex-1"><b>Efectivo</b> <span className="text-muted">· {esRetiro ? 'al retirar' : 'contra entrega'}</span></span><span aria-hidden="true">💵</span></label>
-          {t.hayBajoPedido && <p className="rounded-lg bg-amber-50 p-2 text-xs text-amber-900">📦 Los productos bajo pedido requieren un adelanto de {colones(t.adelanto)} ({config.adelantoPct}%) por SINPE antes de pedirlos al proveedor. Plazo estimado: {config.plazoBajoPedido}.</p>}
+          {t.hayBajoPedido && <p className="rounded-lg bg-amber-50 p-2 text-xs text-amber-900">📦 Los productos bajo pedido requieren un adelanto de {colones(t.adelanto)} ({config.adelantoPct}%) por SINPE antes de encargarlos. Plazo estimado: {config.plazoBajoPedido}.</p>}
           <label className="block text-sm"><span className="mb-1 block font-semibold">Notas (opcional)</span>
             <textarea name="notas" value={notas} onChange={(e) => setNotas(e.target.value)} rows={2} className="block w-full rounded-lg border border-line bg-surface px-3 py-2" placeholder="Ej.: llamar al llegar, traer cambio de ₡10.000" />
           </label>
