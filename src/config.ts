@@ -136,7 +136,7 @@ export const config = {
   // Carrusel del inicio (orden = orden de aparición). dest = id de config.destacadas, cat = categoría.
   banners: [
     { id: 'navidad', titulo: 'Regalos de Navidad', texto: 'Juguetes, medias, audífonos y luces para regalar. Pedí con tiempo: lo bajo pedido tarda 3 a 5 días hábiles.', cta: 'Ver regalos', link: '/catalogo?dest=juguetes', tono: 'navidad', icono: '🎁', fotos: 'juguetes' },
-    { id: 'finca', titulo: 'De nuestra finca a tu mesa', texto: 'Huevos Palmital (cartón de 30 a ₡2.500, bolsa de 20 a ₡1.500), queso tierno, natilla y leche fresca. Hecho en Pérez Zeledón.', cta: 'Ver productos de la finca', link: '/catalogo?cat=finca', tono: 'finca', icono: '🥚', fotos: '', foto: 'img/finca/gallinas.webp' },
+    { id: 'finca', titulo: 'De nuestra finca a tu mesa', texto: 'Huevos Palmital (cartón de 15 a ₡1.500, bolsa de 20 a ₡1.500 o cartón de 30 a ₡2.500), queso tierno, natilla y leche fresca. Hecho en Pérez Zeledón.', cta: 'Ver productos de la finca', link: '/catalogo?cat=finca', tono: 'finca', icono: '🥚', fotos: '', foto: 'img/finca/gallinas.webp' },
     { id: 'escolar', titulo: 'Útiles escolares', texto: 'Cuadernos, lápices, bultos y loncheras para arrancar el curso lectivo con todo.', cta: 'Ver útiles', link: '/catalogo?dest=escolar', tono: 'escolar', icono: '✏️', fotos: 'escolar' },
   ],
 
